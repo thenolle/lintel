@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `GameLoop` to `@lintel/core`: a fixed-timestep simulation with interpolated rendering, pausing and time scaling.
 - Add `Vec3`, `Mat4` and `Rect` to `@lintel/math`. `Mat4` is column-major and uses WebGPU clip space.
 - Add `@lintel/math` with scalar helpers, a seedable `Random` and `Vec2`.
 - Document the public API of `@lintel/core` with TSDoc.

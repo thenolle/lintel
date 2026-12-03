@@ -19,7 +19,7 @@ Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild
 
 | Package        | Purpose                                                                |
 | -------------- | ---------------------------------------------------------------------- |
-| `@lintel/core` | Typed event emitter shared by the engine                               |
+| `@lintel/core` | Event emitter and fixed-timestep game loop                             |
 | `@lintel/math` | Scalar helpers, seedable random numbers, vectors, matrices, rectangles |
 
 ## Example
@@ -36,6 +36,28 @@ const viewProjection = new Mat4().multiplyMatrices(projection, view)
 
 device.queue.writeBuffer(uniformBuffer, 0, viewProjection.elements)
 console.log(rng.int(1, 6))
+```
+
+## Game loop
+
+```ts
+import { GameLoop } from '@lintel/core'
+
+let previousX = 0
+let x = 0
+
+const loop = new GameLoop({
+  update(step) {
+    previousX = x
+    x += 120 * step
+  },
+  render(alpha) {
+    const drawX = previousX + (x - previousX) * alpha
+    console.log(drawX)
+  }
+})
+
+loop.start()
 ```
 
 ## Development
