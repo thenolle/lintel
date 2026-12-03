@@ -1,7 +1,8 @@
 {
   "name": "@lintel/core",
   "version": "0.1.0",
-  "description": "Typed event emitter shared by the Lintel engine",
+	"description": "Event emitter and fixed-timestep game loop for the Lintel engine",
+  "keywords": ["webgpu", "game-engine", "game-loop", "events", "typescript", "bun"],
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "sideEffects": false,
@@ -22,7 +23,6 @@
   },
   "homepage": "https://github.com/thenolle/lintel#readme",
   "bugs": "https://github.com/thenolle/lintel/issues",
-  "keywords": ["webgpu", "game-engine", "typescript", "bun"],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   }
