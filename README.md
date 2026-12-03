@@ -17,26 +17,25 @@ Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild
 
 ## Packages
 
-| Package        | Purpose                                                |
-| -------------- | ------------------------------------------------------ |
-| `@lintel/core` | Typed event emitter shared by the engine               |
-| `@lintel/math` | Scalar helpers, seedable random numbers and 2D vectors |
+| Package        | Purpose                                                                |
+| -------------- | ---------------------------------------------------------------------- |
+| `@lintel/core` | Typed event emitter shared by the engine                               |
+| `@lintel/math` | Scalar helpers, seedable random numbers, vectors, matrices, rectangles |
 
 ## Example
 
 ```ts
-import { Emitter } from '@lintel/core'
-import { Random, Vec2, clamp } from '@lintel/math'
+import { Mat4, Random, Vec3 } from '@lintel/math'
 
-interface GameEvents {
-  spawn: Vec2
-}
-
-const events = new Emitter()
 const rng = new Random('level-1')
+const eye = new Vec3(0, 2, 6)
 
-events.on('spawn', (at) => console.log(`Spawned at ${at.x}, ${at.y}`))
-events.emit('spawn', new Vec2(clamp(rng.float(-5, 15), 0, 10), rng.float(0, 10)))
+const view = new Mat4().setLookAt(eye, { x: 0, y: 0, z: 0 }, { x: 0, y: 1, z: 0 })
+const projection = new Mat4().setPerspective(Math.PI / 3, 16 / 9, 0.1, 100)
+const viewProjection = new Mat4().multiplyMatrices(projection, view)
+
+device.queue.writeBuffer(uniformBuffer, 0, viewProjection.elements)
+console.log(rng.int(1, 6))
 ```
 
 ## Development
