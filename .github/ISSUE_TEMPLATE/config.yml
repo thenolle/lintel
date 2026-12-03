@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://discord.com/invite/JYDzHfgmrP
+    about: Ask a question or start a conversation.
+  - name: Report a security vulnerability
+    url: https://github.com/thenolle/lintel/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue.
