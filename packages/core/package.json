@@ -1,0 +1,29 @@
+{
+  "name": "@lintel/core",
+  "version": "0.1.0",
+  "description": "Typed event emitter shared by the Lintel engine",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thenolle/lintel.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/thenolle/lintel#readme",
+  "bugs": "https://github.com/thenolle/lintel/issues",
+  "keywords": ["webgpu", "game-engine", "typescript", "bun"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
