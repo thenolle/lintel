@@ -21,3 +21,7 @@ export {
 export { Random } from './random.ts'
 export { Vec2 } from './vec2.ts'
 export type { Vec2Like } from './vec2.ts'
+export { Vec3 } from './vec3.ts'
+export type { Vec3Like } from './vec3.ts'
+export { Mat4 } from './mat4.ts'
+export { Rect } from './rect.ts'
