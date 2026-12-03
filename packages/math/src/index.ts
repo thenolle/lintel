@@ -1,0 +1,23 @@
+export {
+  DEG2RAD,
+  EPSILON,
+  RAD2DEG,
+  TAU,
+  approxEqual,
+  clamp,
+  clamp01,
+  damp,
+  degToRad,
+  inverseLerp,
+  lerp,
+  lerpAngle,
+  moveToward,
+  radToDeg,
+  remap,
+  shortestAngle,
+  smoothstep,
+  wrap
+} from './scalar.ts'
+export { Random } from './random.ts'
+export { Vec2 } from './vec2.ts'
+export type { Vec2Like } from './vec2.ts'
