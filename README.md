@@ -48,7 +48,7 @@ bun run check
 
 ## Community
 
-- [Discussions](https://github.com/thenolle/lintel/discussions) for questions and ideas
+- [Discord](https://discord.com/invite/JYDzHfgmrP) for questions and ideas
 - [Issues](https://github.com/thenolle/lintel/issues/new/choose) for bugs and requests
 - [Contributing](./.github/CONTRIBUTING.md) and [security policy](./.github/SECURITY.md)
 
