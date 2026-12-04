@@ -36,7 +36,7 @@ if (existing === '0') {
 
 if (waitForChecks) {
   // CI takes a few seconds to appear after the pull request opens
-  await Bun.sleep(10_000)
+  await Bun.sleep(15_000)
   await $`gh pr checks ${branch} --watch`
 }
 
