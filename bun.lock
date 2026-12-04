@@ -22,6 +22,7 @@
         "@lintel/math": "workspace:*",
         "@lintel/render": "workspace:*",
         "@lintel/save": "workspace:*",
+        "@lintel/text": "workspace:*",
         "@lintel/tilemap": "workspace:*",
         "@lintel/tween": "workspace:*",
       },
@@ -68,6 +69,13 @@
       "name": "@lintel/save",
       "version": "0.1.0",
     },
+    "packages/text": {
+      "name": "@lintel/text",
+      "version": "0.1.0",
+      "dependencies": {
+        "@lintel/render": "workspace:*",
+      },
+    },
     "packages/tilemap": {
       "name": "@lintel/tilemap",
       "version": "0.1.0",
@@ -99,6 +107,8 @@
     "@lintel/render": ["@lintel/render@workspace:packages/render"],
 
     "@lintel/save": ["@lintel/save@workspace:packages/save"],
+
+    "@lintel/text": ["@lintel/text@workspace:packages/text"],
 
     "@lintel/tilemap": ["@lintel/tilemap@workspace:packages/tilemap"],
 
