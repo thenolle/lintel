@@ -1,0 +1,29 @@
+{
+  "name": "@lintel/audio",
+  "version": "0.1.0",
+  "description": "Web Audio engine with buses, loading, positional sound and music crossfades for the Lintel engine",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thenolle/lintel.git",
+    "directory": "packages/audio"
+  },
+  "homepage": "https://github.com/thenolle/lintel#readme",
+  "bugs": "https://github.com/thenolle/lintel/issues",
+  "keywords": ["game-engine", "audio", "web-audio", "music", "sound-effects", "spatial-audio", "typescript"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

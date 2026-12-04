@@ -16,12 +16,15 @@
     "tilemap": "bun src/09-tilemap.ts",
     "saves": "bun src/10-saves.ts",
     "dialogue": "bun src/11-dialogue.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue",
+    "audio": "bun src/12-audio.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue && bun run audio",
     "triangle": "bun ./web/triangle/index.html",
     "sprite-demo": "bun ./web/sprites/index.html",
+    "audio-demo": "bun ./web/audio/index.html",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@lintel/audio": "workspace:*",
     "@lintel/core": "workspace:*",
     "@lintel/dialogue": "workspace:*",
     "@lintel/gpu": "workspace:*",

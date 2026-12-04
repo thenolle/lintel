@@ -11,6 +11,7 @@
     "examples": "bun run --filter @lintel/examples start",
 		"triangle": "bun run --filter @lintel/examples triangle",
     "sprite-demo": "bun run --filter @lintel/examples sprite-demo",
+		"audio-demo": "bun run --filter @lintel/examples audio-demo",
     "check": "bun run typecheck && bun test && bun run examples"
   },
   "devDependencies": {
