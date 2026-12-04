@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/tween` with easing curves, `Tween`, `Tweens` and `Timers`.
 - Add `@lintel/audio` with `AudioEngine`, buses, positional sound and `MusicPlayer`.
 - Add `@lintel/dialogue` with a text script format, `DialogueRunner`, a safe expression language and `Typewriter`.
 - Add `@lintel/save` with save slots, migrations, backups, `Autosaver`, `Settings` and storage backends.
