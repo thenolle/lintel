@@ -22,6 +22,7 @@ Run one at a time:
 | `bun run uniforms` | [`07-uniforms.ts`](./src/07-uniforms.ts)                         | Uniform buffer layout, generated WGSL structs, writing fields by name |
 | `bun run sprites`  | [`08-sprites.ts`](./src/08-sprites.ts)                           | Sprite sheets, atlases, animation clips, 2D cameras                   |
 | `bun run tilemap`  | [`09-tilemap.ts`](./src/09-tilemap.ts)                           | Tiled maps, objects, culled tile drawing, tile collision              |
+| `bun run saves`    | [`10-saves.ts`](./src/10-saves.ts)                               | Save slots, migrations, backups, autosave, settings                   |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 

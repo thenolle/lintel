@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/save` with save slots, migrations, backups, `Autosaver`, `Settings` and storage backends.
 - Add `@lintel/tilemap` with `TileMap`, Tiled JSON import, `drawTileLayer` and `moveAndCollide`.
 - Add `SpriteBatch` and `SpriteBuffer` to `@lintel/render` for instanced, batched sprite drawing.
 - Add `@lintel/render` with `Camera2D`, `Texture`, `Atlas` and `Animator`.
