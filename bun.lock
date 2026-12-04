@@ -15,6 +15,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@lintel/core": "workspace:*",
+        "@lintel/dialogue": "workspace:*",
         "@lintel/gpu": "workspace:*",
         "@lintel/input": "workspace:*",
         "@lintel/math": "workspace:*",
@@ -25,6 +26,10 @@
     },
     "packages/core": {
       "name": "@lintel/core",
+      "version": "0.1.0",
+    },
+    "packages/dialogue": {
+      "name": "@lintel/dialogue",
       "version": "0.1.0",
     },
     "packages/gpu": {
@@ -68,6 +73,8 @@
   },
   "packages": {
     "@lintel/core": ["@lintel/core@workspace:packages/core"],
+
+    "@lintel/dialogue": ["@lintel/dialogue@workspace:packages/dialogue"],
 
     "@lintel/examples": ["@lintel/examples@workspace:examples"],
 
