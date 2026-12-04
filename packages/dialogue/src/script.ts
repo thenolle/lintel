@@ -142,7 +142,123 @@ function fail(message: string, line: number): never {
   throw new DialogueError(message, line)
 }
 
-const NAME_PATTERN = /^[A-Za-z0-9_.-]+$/
+function isSpace(character: string): boolean {
+  return character !== '' && character.trim() === ''
+}
+
+function isWordCharacter(character: string): boolean {
+  return (
+    (character >= 'a' && character <= 'z') ||
+    (character >= 'A' && character <= 'Z') ||
+    (character >= '0' && character <= '9') ||
+    character === '_'
+  )
+}
+
+function startsIdentifier(character: string): boolean {
+  return isWordCharacter(character) && !(character >= '0' && character <= '9')
+}
+
+function isName(value: string): boolean {
+  if (value === '') return false
+  for (const character of value) {
+    if (!isWordCharacter(character) && character !== '.' && character !== '-') return false
+  }
+  return true
+}
+
+/** Splits "text => scene" at the last arrow, if what follows is a scene name. */
+function splitAtArrow(text: string): { before: string; after: string } | undefined {
+  const arrow = text.lastIndexOf('=>')
+  if (arrow < 0) return undefined
+  const after = text.slice(arrow + 2).trim()
+  return isName(after) ? { before: text.slice(0, arrow).trim(), after } : undefined
+}
+
+/** Removes `[once]` and `[if condition]` markers in one pass. */
+function stripMarkers(text: string): { label: string; condition: string | undefined; once: boolean } {
+  let label = ''
+  let condition: string | undefined
+  let once = false
+  let index = 0
+  while (index < text.length) {
+    const open = text.indexOf('[', index)
+    if (open < 0) break
+    const close = text.indexOf(']', open + 1)
+    if (close < 0) break
+
+    const inner = text.slice(open + 1, close).trim()
+    const isCondition = inner.startsWith('if') && isSpace(inner.charAt(2)) && inner.slice(3).trim() !== ''
+    if (inner === 'once' || isCondition) {
+      label += text.slice(index, open)
+      if (inner === 'once') once = true
+      else condition = inner.slice(2).trim()
+      index = close + 1
+    } else {
+      label += text.slice(index, open + 1)
+      index = open + 1
+    }
+  }
+  label += text.slice(index)
+  return { label: label.trim(), condition, once }
+}
+
+/** Takes `#tags` off the end of a line. */
+function splitTags(text: string): { body: string; tags: string[] } {
+  const tags: string[] = []
+  let end = text.length
+  for (;;) {
+    let tokenEnd = end
+    while (tokenEnd > 0 && isSpace(text.charAt(tokenEnd - 1))) tokenEnd--
+    let tokenStart = tokenEnd
+    while (tokenStart > 0 && !isSpace(text.charAt(tokenStart - 1))) tokenStart--
+
+    const token = text.slice(tokenStart, tokenEnd)
+    let valid = tokenStart > 0 && token.length > 1 && token.charAt(0) === '#'
+    for (let i = 1; valid && i < token.length; i++) {
+      const character = token.charAt(i)
+      valid = isWordCharacter(character) || character === '-'
+    }
+    if (!valid) break
+    tags.unshift(token.slice(1))
+    end = tokenStart
+  }
+  return { body: text.slice(0, end).trimEnd(), tags }
+}
+
+/** Splits "Speaker: text" when the part before the colon looks like a name. */
+function splitSpeaker(body: string): { speaker: string; text: string } | undefined {
+  const colon = body.indexOf(':')
+  if (colon < 1 || colon > 32 || !startsIdentifier(body.charAt(0))) return undefined
+  for (let i = 1; i < colon; i++) {
+    const character = body.charAt(i)
+    if (!isWordCharacter(character) && character !== "'" && character !== ' ' && character !== '.' && character !== '-') {
+      return undefined
+    }
+  }
+  const after = body.slice(colon + 1)
+  if (!isSpace(after.charAt(0))) return undefined
+  const text = after.trim()
+  return text === '' ? undefined : { speaker: body.slice(0, colon), text }
+}
+
+/** Splits "name op expression" for `@set`. */
+function splitAssignment(rest: string): { name: string; operator: string; expression: string } | undefined {
+  if (!startsIdentifier(rest.charAt(0))) return undefined
+  let index = 0
+  while (index < rest.length && (isWordCharacter(rest.charAt(index)) || rest.charAt(index) === '.')) index++
+  const name = rest.slice(0, index)
+  while (index < rest.length && isSpace(rest.charAt(index))) index++
+
+  const pair = rest.slice(index, index + 2)
+  let operator: string
+  if (pair === '+=' || pair === '-=' || pair === '*=' || pair === '/=') operator = pair
+  else if (rest.charAt(index) === '=') operator = '='
+  else return undefined
+
+  const expression = rest.slice(index + operator.length).trim()
+  return expression === '' ? undefined : { name, operator, expression }
+}
 
 /**
  * Reads a dialogue written as text.
@@ -199,37 +315,31 @@ export function parseScript(source: string): DialogueScript {
       expressions.forEach(checkExpression)
     }
 
-    const header = /^==\s*([A-Za-z0-9_.-]+)\s*==$/.exec(text)
-    if (header) {
-      const name = header[1] as string
-      if (Object.hasOwn(scenes, name)) fail(`The scene "${name}" is defined twice`, number)
-      scene = []
-      scenes[name] = scene
-      options = undefined
-      continue
+    if (text.length > 4 && text.startsWith('==') && text.endsWith('==')) {
+      const name = text.slice(2, -2).trim()
+      if (isName(name)) {
+        if (Object.hasOwn(scenes, name)) fail(`The scene "${name}" is defined twice`, number)
+        scene = []
+        scenes[name] = scene
+        options = undefined
+        continue
+      }
     }
     if (!scene) fail('Write a scene header such as "== start ==" before any content', number)
 
     if (text.startsWith('->')) {
-      const match = /^(.*?)\s*=>\s*([A-Za-z0-9_.-]+)$/.exec(text.slice(2).trim())
-      if (!match) fail('A choice looks like "-> Text => scene"', number)
-      const found: { condition?: string; once: boolean } = { once: false }
-      const label = (match[1] as string)
-        .replace(/\[(once|if\s+[^\]]+)\]/g, (_all, marker: string) => {
-          if (marker === 'once') found.once = true
-          else found.condition = marker.slice(2).trim()
-          return ''
-        })
-        .trim()
-      if (label === '') fail('A choice needs some text', number)
-      checkText(label)
-      if (found.condition !== undefined) checkExpression(found.condition)
+      const split = splitAtArrow(text.slice(2).trim())
+      if (!split) fail('A choice looks like "-> Text => scene"', number)
+      const markers = stripMarkers(split.before)
+      if (markers.label === '') fail('A choice needs some text', number)
+      checkText(markers.label)
+      if (markers.condition !== undefined) checkExpression(markers.condition)
 
       const option: ChoiceOption = {
-        text: label,
-        target: match[2] as string,
-        ...(found.condition !== undefined ? { condition: found.condition } : {}),
-        ...(found.once ? { once: true } : {})
+        text: markers.label,
+        target: split.after,
+        ...(markers.condition !== undefined ? { condition: markers.condition } : {}),
+        ...(markers.once ? { once: true } : {})
       }
       if (!options) {
         options = []
@@ -241,34 +351,36 @@ export function parseScript(source: string): DialogueScript {
     options = undefined
 
     if (text.startsWith('@')) {
-      const parts = /^@(\w+)\s*(.*)$/.exec(text)
-      if (!parts) fail('A directive looks like "@set", "@jump", "@if", "@emit" or "@end"', number)
-      const directive = parts[1] as string
-      const rest = (parts[2] as string).trim()
+      let end = 1
+      while (end < text.length && isWordCharacter(text.charAt(end))) end++
+      const directive = text.slice(1, end)
+      if (directive === '') fail('A directive looks like "@set", "@jump", "@if", "@emit" or "@end"', number)
+      const rest = text.slice(end).trim()
 
       switch (directive) {
         case 'end':
           scene.push({ type: 'end' })
           break
         case 'jump':
-          if (!NAME_PATTERN.test(rest)) fail('"@jump" needs a scene name', number)
+          if (!isName(rest)) fail('"@jump" needs a scene name', number)
           scene.push({ type: 'jump', target: rest })
           break
         case 'if': {
-          const match = /^(.+?)\s*=>\s*([A-Za-z0-9_.-]+)$/.exec(rest)
-          if (!match) fail('"@if" looks like "@if condition => scene"', number)
-          checkExpression(match[1] as string)
-          scene.push({ type: 'if', condition: match[1] as string, target: match[2] as string })
+          const split = splitAtArrow(rest)
+          if (!split || split.before === '') fail('"@if" looks like "@if condition => scene"', number)
+          checkExpression(split.before)
+          scene.push({ type: 'if', condition: split.before, target: split.after })
           break
         }
         case 'set': {
-          const match = /^([A-Za-z_][A-Za-z0-9_.]*)\s*(=|\+=|-=|\*=|\/=)\s*(.+)$/.exec(rest)
-          if (!match) fail('"@set" looks like "@set name = expression"', number)
-          const name = match[1] as string
-          const operator = match[2] as string
-          const value = operator === '=' ? (match[3] as string) : `${name} ${operator.charAt(0)} (${match[3] as string})`
+          const assignment = splitAssignment(rest)
+          if (!assignment) fail('"@set" looks like "@set name = expression"', number)
+          const value =
+            assignment.operator === '='
+              ? assignment.expression
+              : `${assignment.name} ${assignment.operator.charAt(0)} (${assignment.expression})`
           checkExpression(value)
-          scene.push({ type: 'set', name, value })
+          scene.push({ type: 'set', name: assignment.name, value })
           break
         }
         case 'emit': {
@@ -285,22 +397,16 @@ export function parseScript(source: string): DialogueScript {
       continue
     }
 
-    let body = text
-    const tags: string[] = []
-    const tagMatch = /((?:\s+#[A-Za-z0-9_-]+)+)$/.exec(body)
-    if (tagMatch) {
-      body = body.slice(0, tagMatch.index).trimEnd()
-      for (const tag of (tagMatch[1] as string).trim().split(/\s+/)) tags.push(tag.slice(1))
-    }
-
+    const split = splitTags(text)
+    let body = split.body
     let speaker: string | undefined
     if (body.startsWith(':')) {
       body = body.slice(1).trim()
     } else {
-      const spoken = /^([A-Za-z_][A-Za-z0-9_' .-]{0,31}):\s+(.+)$/.exec(body)
+      const spoken = splitSpeaker(body)
       if (spoken) {
-        speaker = spoken[1] as string
-        body = spoken[2] as string
+        speaker = spoken.speaker
+        body = spoken.text
       }
     }
     if (body === '') fail('This line has no text', number)
@@ -309,7 +415,7 @@ export function parseScript(source: string): DialogueScript {
       type: 'line',
       text: body,
       ...(speaker !== undefined ? { speaker } : {}),
-      ...(tags.length > 0 ? { tags } : {})
+      ...(split.tags.length > 0 ? { tags: split.tags } : {})
     })
   }
   return scenes
