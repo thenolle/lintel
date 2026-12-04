@@ -89,6 +89,47 @@ Elder: After.
     expect(lineOf('== a ==\n@set oops')).toBe(2)
     expect(() => parseScript('== a ==\n@wat')).toThrow('Line 2: Unknown directive "@wat"')
   })
+
+  test('parses hostile input quickly', () => {
+    const header = '== a ==\n'
+    const inputs = [
+      `${header}-> ${' '.repeat(100_000)}`,
+      `${header}-> [if ${' '.repeat(100_000)}`,
+      `${header}-> x [if${' '.repeat(100_000)}=> a`,
+      `${header}@0${' '.repeat(100_000)}`,
+      `${header}@if a${' '.repeat(100_000)}b`,
+      `${header}@set A=${' '.repeat(100_000)}`,
+      `${header}A: ${' '.repeat(100_000)}`,
+      `${header}x${'- #'.repeat(30_000)}`,
+      `${header}x${' #a'.repeat(30_000)}`
+    ]
+    for (const input of inputs) {
+      const start = performance.now()
+      try {
+        parseScript(input)
+      } catch (error) {
+        expect(error).toBeInstanceOf(DialogueError)
+      }
+      expect(performance.now() - start).toBeLessThan(1000)
+    }
+  })
+
+  test('keeps brackets that are not markers', () => {
+    const script = parseScript('== a ==\n-> Go [nope] to [if] => b')
+    expect(script['a']).toEqual([{ type: 'choice', options: [{ text: 'Go [nope] to [if]', target: 'b' }] }])
+  })
+
+  test('markers can come in any order and are removed in one pass', () => {
+    const script = parseScript('== a ==\n-> [once] Ask [if gold > 1] => b')
+    expect(script['a']).toEqual([
+      { type: 'choice', options: [{ text: 'Ask', target: 'b', condition: 'gold > 1', once: true }] }
+    ])
+  })
+
+  test('splits a choice at the last arrow', () => {
+    const script = parseScript('== a ==\n-> Is => a trap? => b')
+    expect(script['a']).toEqual([{ type: 'choice', options: [{ text: 'Is => a trap?', target: 'b' }] }])
+  })
 })
 
 describe('validateScript', () => {
