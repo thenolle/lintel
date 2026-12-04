@@ -10,7 +10,7 @@ Lintel is written in TypeScript, runs in the browser on WebGPU, and is built and
 ## Install
 
 ```bash
-bun add @lintel/core @lintel/math @lintel/input @lintel/gpu @lintel/render @lintel/tilemap @lintel/save @lintel/dialogue @lintel/audio @lintel/tween @lintel/text
+bun add @lintel/core @lintel/math @lintel/input @lintel/gpu @lintel/render @lintel/tilemap @lintel/save @lintel/dialogue @lintel/audio @lintel/tween @lintel/text @lintel/ai
 ```
 
 Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild. WebGPU is required at runtime; see [browser support](https://caniuse.com/webgpu).
@@ -30,6 +30,7 @@ Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild
 | `@lintel/audio`    | Web Audio engine: buses, loading, positional sound and music crossfades            |
 | `@lintel/tween`    | Tweens, easing curves and timers                                                   |
 | `@lintel/text`     | Bitmap fonts, text layout and text drawing                                         |
+| `@lintel/ai`       | State machines and grid pathfinding for NPCs                                       |
 
 ## Examples
 
