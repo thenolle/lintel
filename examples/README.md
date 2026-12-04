@@ -24,6 +24,8 @@ Run one at a time:
 | `bun run tilemap`  | [`09-tilemap.ts`](./src/09-tilemap.ts)                           | Tiled maps, objects, culled tile drawing, tile collision              |
 | `bun run saves`    | [`10-saves.ts`](./src/10-saves.ts)                               | Save slots, migrations, backups, autosave, settings                   |
 | `bun run dialogue` | [`11-dialogue.ts`](./src/11-dialogue.ts)                         | Dialogue scripts, choices, commands, typewriter text                  |
+| `bun run audio`     | [`12-audio.ts`](./src/12-audio.ts)                           | Positional sound math                                       |
+| `bun run audio-demo` | [`web/audio`](./web/audio/main.ts)                          | Buses, music crossfades, positional sound (open in browser) |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 
