@@ -1,7 +1,7 @@
 {
   "name": "@lintel/render",
   "version": "0.1.0",
-  "description": "Cameras, textures, atlases and sprite animation for the Lintel engine",
+  "description": "Cameras, textures, atlases, sprite animation and batched sprite drawing for the Lintel engine",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "sideEffects": false,
@@ -27,6 +27,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@lintel/gpu": "workspace:*",
     "@lintel/math": "workspace:*"
   }
 }

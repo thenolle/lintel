@@ -47,6 +47,7 @@
       "name": "@lintel/render",
       "version": "0.1.0",
       "dependencies": {
+        "@lintel/gpu": "workspace:*",
         "@lintel/math": "workspace:*",
       },
     },
