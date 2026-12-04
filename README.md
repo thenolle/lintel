@@ -10,20 +10,21 @@ Lintel is written in TypeScript, runs in the browser on WebGPU, and is built and
 ## Install
 
 ```bash
-bun add @lintel/core @lintel/math @lintel/input @lintel/gpu @lintel/render
+bun add @lintel/core @lintel/math @lintel/input @lintel/gpu @lintel/render @lintel/tilemap
 ```
 
 Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild. WebGPU is required at runtime; see [browser support](https://caniuse.com/webgpu).
 
 ## Packages
 
-| Package          | Purpose                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| `@lintel/core`   | Events, game loop, entity-component system and system scheduling                   |
-| `@lintel/math`   | Scalars, seeded random numbers, vectors, quaternions, matrices, rectangles, colors |
-| `@lintel/input`  | Keyboard, mouse, touch and gamepad input                                           |
-| `@lintel/gpu`    | WebGPU device setup, canvas sizing and uniform buffers                             |
-| `@lintel/render` | Cameras, textures, atlases, sprite animation and batched sprite drawing            |
+| Package           | Purpose                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| `@lintel/core`    | Events, game loop, entity-component system and system scheduling                   |
+| `@lintel/math`    | Scalars, seeded random numbers, vectors, quaternions, matrices, rectangles, colors |
+| `@lintel/input`   | Keyboard, mouse, touch and gamepad input                                           |
+| `@lintel/gpu`     | WebGPU device setup, canvas sizing and uniform buffers                             |
+| `@lintel/render`  | Cameras, textures, atlases, sprite animation and batched sprite drawing            |
+| `@lintel/tilemap` | Tile maps, Tiled import, culled tile drawing and tile collision                    |
 
 ## Examples
 

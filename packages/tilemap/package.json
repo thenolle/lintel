@@ -1,0 +1,33 @@
+{
+  "name": "@lintel/tilemap",
+  "version": "0.1.0",
+  "description": "Tile maps, Tiled import, culled tile drawing and tile collision for the Lintel engine",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thenolle/lintel.git",
+    "directory": "packages/tilemap"
+  },
+  "homepage": "https://github.com/thenolle/lintel#readme",
+  "bugs": "https://github.com/thenolle/lintel/issues",
+  "keywords": ["webgpu", "game-engine", "tilemap", "tiled", "collision", "platformer", "typescript"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lintel/math": "workspace:*",
+    "@lintel/render": "workspace:*"
+  }
+}

@@ -13,7 +13,8 @@
     "actions": "bun src/06-actions.ts",
     "uniforms": "bun src/07-uniforms.ts",
     "sprites": "bun src/08-sprites.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites",
+    "tilemap": "bun src/09-tilemap.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap",
     "triangle": "bun ./web/triangle/index.html",
     "sprite-demo": "bun ./web/sprites/index.html",
     "typecheck": "tsc -p tsconfig.json"
@@ -23,6 +24,7 @@
     "@lintel/gpu": "workspace:*",
     "@lintel/input": "workspace:*",
     "@lintel/math": "workspace:*",
-    "@lintel/render": "workspace:*"
+    "@lintel/render": "workspace:*",
+    "@lintel/tilemap": "workspace:*"
   }
 }
