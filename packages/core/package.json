@@ -1,8 +1,8 @@
 {
   "name": "@lintel/core",
   "version": "0.1.0",
-	"description": "Event emitter and fixed-timestep game loop for the Lintel engine",
-  "keywords": ["webgpu", "game-engine", "game-loop", "events", "typescript", "bun"],
+  "description": "Events, game loop, entity-component system and system scheduling for the Lintel engine",
+  "keywords": ["webgpu", "game-engine", "ecs", "game-loop", "events", "typescript", "bun"],
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "sideEffects": false,
