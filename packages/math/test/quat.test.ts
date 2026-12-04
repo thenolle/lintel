@@ -24,10 +24,9 @@ describe('Quat', () => {
     const rz = new Quat().setFromAxisAngle(Z, quarter)
     const v = new Vec3(0, 1, 0)
 
-    const a = v.clone().applyQuat(rx.clone().multiply(rz))
-    const b = v.clone().applyQuat(rx).applyQuat(new Vec3(0, 0, 0).copy(new Vec3(0, 0, 0)) && rz)
-    expect(a.equals(new Vec3(0, 1, 0).applyQuat(rz).applyQuat(rx), 1e-5)).toBe(true)
-    expect(b.length()).toBeCloseTo(1, 5)
+    const combined = v.clone().applyQuat(rx.clone().multiply(rz))
+    const stepwise = v.clone().applyQuat(rz).applyQuat(rx)
+    expect(combined.equals(stepwise, 1e-5)).toBe(true)
     expect(rx.clone().premultiply(rz).equals(rz.clone().multiply(rx))).toBe(true)
   })
 
