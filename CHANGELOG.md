@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an entity-component system to `@lintel/core`: `World`, `defineComponent` and `Schedule`.
 - Add `GameLoop` to `@lintel/core`: a fixed-timestep simulation with interpolated rendering, pausing and time scaling.
 - Add `Vec3`, `Mat4` and `Rect` to `@lintel/math`. `Mat4` is column-major and uses WebGPU clip space.
 - Add `@lintel/math` with scalar helpers, a seedable `Random` and `Vec2`.

@@ -19,7 +19,7 @@ Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild
 
 | Package        | Purpose                                                                |
 | -------------- | ---------------------------------------------------------------------- |
-| `@lintel/core` | Event emitter and fixed-timestep game loop                             |
+| `@lintel/core` | Events, game loop, entity-component system and system scheduling       |
 | `@lintel/math` | Scalar helpers, seedable random numbers, vectors, matrices, rectangles |
 
 ## Example
@@ -58,6 +58,31 @@ const loop = new GameLoop({
 })
 
 loop.start()
+```
+
+## Entities and systems
+
+```ts
+import { GameLoop, Schedule, World, defineComponent } from '@lintel/core'
+
+const Position = defineComponent('Position')
+const Velocity = defineComponent('Velocity')
+
+const world = new World()
+const schedule = new Schedule()
+
+const ship = world.spawn()
+world.add(ship, Position, { x: 0, y: 0 })
+world.add(ship, Velocity, { x: 40, y: 0 })
+
+schedule.add('update', (world, dt) => {
+  world.each([Position, Velocity], (_entity, position, velocity) => {
+    position.x += velocity.x * dt
+    position.y += velocity.y * dt
+  })
+})
+
+new GameLoop({ update: (step) => schedule.run('update', world, step) }).start()
 ```
 
 ## Development
