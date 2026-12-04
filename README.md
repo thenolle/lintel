@@ -23,7 +23,7 @@ Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild
 | `@lintel/math`   | Scalars, seeded random numbers, vectors, quaternions, matrices, rectangles, colors |
 | `@lintel/input`  | Keyboard, mouse, touch and gamepad input                                           |
 | `@lintel/gpu`    | WebGPU device setup, canvas sizing and uniform buffers                             |
-| `@lintel/render` | Cameras, textures, atlases and sprite animation                                    |
+| `@lintel/render` | Cameras, textures, atlases, sprite animation and batched sprite drawing            |
 
 ## Examples
 

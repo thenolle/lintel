@@ -64,6 +64,7 @@ bun run triangle
 
 Open the address Bun prints in a browser with WebGPU support.
 
-| Demo                                     | Covers                                                                  |
-| ---------------------------------------- | ----------------------------------------------------------------------- |
-| [`web/triangle`](./web/triangle/main.ts) | Device setup, canvas sizing, uniforms, a render pipeline, the game loop |
+| Demo                                     | Covers                                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| [`web/triangle`](./web/triangle/main.ts) | Device setup, canvas sizing, uniforms, a render pipeline, the game loop  |
+| [`web/sprites`](./web/sprites/main.ts)   | Sprite batching, atlases, animation, pixel-snapped camera, input actions |

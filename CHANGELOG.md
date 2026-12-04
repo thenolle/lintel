@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `SpriteBatch` and `SpriteBuffer` to `@lintel/render` for instanced, batched sprite drawing.
 - Add `@lintel/render` with `Camera2D`, `Texture`, `Atlas` and `Animator`.
 - Add `@lintel/gpu` with WebGPU setup, canvas sizing, uniform layouts and uniform buffers.
 - Add `ActionMap`, `VirtualControls` and `captureBinding` to `@lintel/input`.

@@ -51,11 +51,13 @@ function step(moving: boolean, dt: number): void {
 
 step(false, 0.5)
 assert.equal(animator.frame, 1)
-step(true, 0.2) // switching to `run` starts it from the first frame
-step(true, 0)
+
+animator.play(run) // a new clip starts from its first frame
 assert.equal(animator.frame, 2)
+step(true, 0.2) // 2 frames in at 10 fps lands on the third entry of the clip
+assert.equal(animator.frame, 4)
 step(true, 0.15)
-assert.equal(animator.frame, 3)
+assert.equal(animator.frame, 5)
 
 animator.play(attack)
 animator.update(1)
