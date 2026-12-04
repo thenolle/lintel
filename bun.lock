@@ -23,6 +23,7 @@
         "@lintel/render": "workspace:*",
         "@lintel/save": "workspace:*",
         "@lintel/tilemap": "workspace:*",
+        "@lintel/tween": "workspace:*",
       },
     },
     "packages/audio": {
@@ -75,6 +76,10 @@
         "@lintel/render": "workspace:*",
       },
     },
+    "packages/tween": {
+      "name": "@lintel/tween",
+      "version": "0.1.0",
+    },
   },
   "packages": {
     "@lintel/audio": ["@lintel/audio@workspace:packages/audio"],
@@ -96,6 +101,8 @@
     "@lintel/save": ["@lintel/save@workspace:packages/save"],
 
     "@lintel/tilemap": ["@lintel/tilemap@workspace:packages/tilemap"],
+
+    "@lintel/tween": ["@lintel/tween@workspace:packages/tween"],
 
     "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
 
