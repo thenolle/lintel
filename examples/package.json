@@ -18,7 +18,8 @@
     "dialogue": "bun src/11-dialogue.ts",
     "audio": "bun src/12-audio.ts",
     "tween": "bun src/13-tween.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue && bun run audio && bun run tween",
+    "text": "bun src/14-text.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue && bun run audio && bun run tween && bun run text",
     "triangle": "bun ./web/triangle/index.html",
     "sprite-demo": "bun ./web/sprites/index.html",
     "audio-demo": "bun ./web/audio/index.html",
@@ -34,6 +35,7 @@
     "@lintel/render": "workspace:*",
     "@lintel/save": "workspace:*",
     "@lintel/tilemap": "workspace:*",
-    "@lintel/tween": "workspace:*"
+    "@lintel/tween": "workspace:*",
+    "@lintel/text": "workspace:*"
   }
 }

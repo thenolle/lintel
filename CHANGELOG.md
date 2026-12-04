@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `@lintel/text` with `BitmapFont`, `layoutText`, `drawText` and `loadFont`.
+- Add the `ship` script to open, check and squash-merge a pull request.
 - Add `@lintel/tween` with easing curves, `Tween`, `Tweens` and `Timers`.
 - Add `@lintel/audio` with `AudioEngine`, buses, positional sound and `MusicPlayer`.
 - Add `@lintel/dialogue` with a text script format, `DialogueRunner`, a safe expression language and `Typewriter`.
