@@ -1,3 +1,4 @@
+import type { QuatLike } from './quat.ts'
 import type { Vec3Like } from './vec3.ts'
 
 const scratch = new Float32Array(16)
@@ -347,6 +348,58 @@ export class Mat4 {
     e[12] = -(xx * eye.x + xy * eye.y + xz * eye.z)
     e[13] = -(yx * eye.x + yy * eye.y + yz * eye.z)
     e[14] = -(zx * eye.x + zy * eye.y + zz * eye.z)
+    e[15] = 1
+    return this
+  }
+
+  /**
+   * Overwrites the matrix with a transform built from a position, a rotation
+   * and a scale. The scale applies first, then the rotation, then the
+   * translation.
+   *
+   * @param position - Where the transformed origin ends up.
+   * @param rotation - A unit quaternion.
+   * @param scale - The scale along each axis.
+   * @example
+   * ```ts
+   * const model = new Mat4().setCompose(
+   *   { x: 2, y: 0, z: 0 },
+   *   new Quat().setFromAxisAngle({ x: 0, y: 1, z: 0 }, Math.PI / 2),
+   *   { x: 1, y: 1, z: 1 }
+   * )
+   * ```
+   */
+  setCompose(position: Vec3Like, rotation: QuatLike, scale: Vec3Like): this {
+    const { x, y, z, w } = rotation
+    const x2 = x + x
+    const y2 = y + y
+    const z2 = z + z
+    const xx = x * x2
+    const xy = x * y2
+    const xz = x * z2
+    const yy = y * y2
+    const yz = y * z2
+    const zz = z * z2
+    const wx = w * x2
+    const wy = w * y2
+    const wz = w * z2
+
+    const e = this.elements
+    e[0] = (1 - (yy + zz)) * scale.x
+    e[1] = (xy + wz) * scale.x
+    e[2] = (xz - wy) * scale.x
+    e[3] = 0
+    e[4] = (xy - wz) * scale.y
+    e[5] = (1 - (xx + zz)) * scale.y
+    e[6] = (yz + wx) * scale.y
+    e[7] = 0
+    e[8] = (xz + wy) * scale.z
+    e[9] = (yz - wx) * scale.z
+    e[10] = (1 - (xx + yy)) * scale.z
+    e[11] = 0
+    e[12] = position.x
+    e[13] = position.y
+    e[14] = position.z
     e[15] = 1
     return this
   }

@@ -1,4 +1,5 @@
 import type { Mat4 } from './mat4.ts'
+import type { QuatLike } from './quat.ts'
 
 /** Any object with numeric `x`, `y` and `z` fields. */
 export interface Vec3Like {
@@ -230,6 +231,28 @@ export class Vec3 implements Vec3Like {
     this.x = (e[0] as number) * x + (e[4] as number) * y + (e[8] as number) * z
     this.y = (e[1] as number) * x + (e[5] as number) * y + (e[9] as number) * z
     this.z = (e[2] as number) * x + (e[6] as number) * y + (e[10] as number) * z
+    return this
+  }
+
+  /**
+   * Rotates the vector by a quaternion.
+   *
+   * @param q - A unit quaternion.
+   * @example
+   * ```ts
+   * const turn = new Quat().setFromAxisAngle({ x: 0, y: 1, z: 0 }, Math.PI / 2)
+   * new Vec3(0, 0, 1).applyQuat(turn) // (1, 0, 0)
+   * ```
+   */
+  applyQuat(q: QuatLike): this {
+    const { x, y, z } = this
+    const ix = q.w * x + q.y * z - q.z * y
+    const iy = q.w * y + q.z * x - q.x * z
+    const iz = q.w * z + q.x * y - q.y * x
+    const iw = -q.x * x - q.y * y - q.z * z
+    this.x = ix * q.w + iw * -q.x + iy * -q.z - iz * -q.y
+    this.y = iy * q.w + iw * -q.y + iz * -q.x - ix * -q.z
+    this.z = iz * q.w + iw * -q.z + ix * -q.y - iy * -q.x
     return this
   }
 
