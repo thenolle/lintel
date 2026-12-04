@@ -1,0 +1,32 @@
+{
+  "name": "@lintel/render",
+  "version": "0.1.0",
+  "description": "Cameras, textures, atlases and sprite animation for the Lintel engine",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": ["src", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thenolle/lintel.git",
+    "directory": "packages/render"
+  },
+  "homepage": "https://github.com/thenolle/lintel#readme",
+  "bugs": "https://github.com/thenolle/lintel/issues",
+  "keywords": ["webgpu", "game-engine", "camera", "texture", "sprite", "atlas", "pixel-art", "typescript"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lintel/math": "workspace:*"
+  }
+}
