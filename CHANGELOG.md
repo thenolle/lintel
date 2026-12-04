@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `Quat` and `Color` to `@lintel/math`, plus `Mat4.setCompose` and `Vec3.applyQuat`.
+- Move usage examples into the runnable `examples` workspace and run them in CI.
 - Add an entity-component system to `@lintel/core`: `World`, `defineComponent` and `Schedule`.
 - Add `GameLoop` to `@lintel/core`: a fixed-timestep simulation with interpolated rendering, pausing and time scaling.
 - Add `Vec3`, `Mat4` and `Rect` to `@lintel/math`. `Mat4` is column-major and uses WebGPU clip space.
