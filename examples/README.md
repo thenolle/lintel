@@ -27,6 +27,7 @@ Run one at a time:
 | `bun run audio`    | [`12-audio.ts`](./src/12-audio.ts)                               | Positional sound math                                                 |
 | `bun run tween`    | [`13-tween.ts`](./src/13-tween.ts)                               | Tweens, easing curves, timers                                         |
 | `bun run text`     | [`14-text.ts`](./src/14-text.ts)                                 | Bitmap fonts, text wrapping, typewriter drawing                       |
+| `bun run ai`       | [`15-ai.ts`](./src/15-ai.ts)                                     | A* pathfinding, path smoothing, line of sight, state machines         |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 

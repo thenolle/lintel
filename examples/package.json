@@ -19,13 +19,15 @@
     "audio": "bun src/12-audio.ts",
     "tween": "bun src/13-tween.ts",
     "text": "bun src/14-text.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue && bun run audio && bun run tween && bun run text",
+    "ai": "bun src/15-ai.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue && bun run audio && bun run tween && bun run text && bun run ai",
     "triangle": "bun ./web/triangle/index.html",
     "sprite-demo": "bun ./web/sprites/index.html",
     "audio-demo": "bun ./web/audio/index.html",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@lintel/ai": "workspace:*",
     "@lintel/audio": "workspace:*",
     "@lintel/core": "workspace:*",
     "@lintel/dialogue": "workspace:*",
