@@ -15,13 +15,15 @@
     "sprites": "bun src/08-sprites.ts",
     "tilemap": "bun src/09-tilemap.ts",
     "saves": "bun src/10-saves.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves",
+    "dialogue": "bun src/11-dialogue.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms && bun run sprites && bun run tilemap && bun run saves && bun run dialogue",
     "triangle": "bun ./web/triangle/index.html",
     "sprite-demo": "bun ./web/sprites/index.html",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@lintel/core": "workspace:*",
+    "@lintel/dialogue": "workspace:*",
     "@lintel/gpu": "workspace:*",
     "@lintel/input": "workspace:*",
     "@lintel/math": "workspace:*",

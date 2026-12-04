@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/dialogue` with a text script format, `DialogueRunner`, a safe expression language and `Typewriter`.
 - Add `@lintel/save` with save slots, migrations, backups, `Autosaver`, `Settings` and storage backends.
 - Add `@lintel/tilemap` with `TileMap`, Tiled JSON import, `drawTileLayer` and `moveAndCollide`.
 - Add `SpriteBatch` and `SpriteBuffer` to `@lintel/render` for instanced, batched sprite drawing.
