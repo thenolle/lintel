@@ -11,13 +11,14 @@ bun run examples
 
 Run one at a time:
 
-| Command          | File                                                             | Covers                                                               |
-| ---------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `bun run events` | [`01-events.ts`](./src/01-events.ts)                             | Typed events, one-time listeners, unsubscribing                      |
-| `bun run math`   | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors |
-| `bun run loop`   | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                 |
-| `bun run ecs`    | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                    |
-| `bun run input`  | [`05-input.ts`](./src/05-input.ts)                               | Keyboard, mouse, touch and gamepad input, one-shot edges             |
+| Command           | File                                                             | Covers                                                               |
+| ----------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `bun run events`  | [`01-events.ts`](./src/01-events.ts)                             | Typed events, one-time listeners, unsubscribing                      |
+| `bun run math`    | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors |
+| `bun run loop`    | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                 |
+| `bun run ecs`     | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                    |
+| `bun run input`   | [`05-input.ts`](./src/05-input.ts)                               | Keyboard, mouse, touch and gamepad input, one-shot edges             |
+| `bun run actions` | [`06-actions.ts`](./src/06-actions.ts)                           | Named actions, rebinding, virtual controls, saving controls          |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 
