@@ -103,10 +103,33 @@ function numberOf(value: unknown, what: string): number {
   return number
 }
 
+function isSpace(character: string): boolean {
+  return character === ' ' || character === '\t' || character === '\r' || character === '\n'
+}
+
 function parseAttributes(line: string): Map<string, string> {
   const attributes = new Map<string, string>()
-  for (const match of line.matchAll(/(\w+)=("([^"]*)"|\S+)/g)) {
-    attributes.set(match[1] as string, match[3] ?? (match[2] as string))
+  let i = 0
+  while (i < line.length) {
+    while (i < line.length && isSpace(line.charAt(i))) i++
+    const start = i
+    while (i < line.length && line.charAt(i) !== '=' && !isSpace(line.charAt(i))) i++
+    const key = line.slice(start, i)
+    if (line.charAt(i) !== '=') continue
+    i++
+
+    let value: string
+    if (line.charAt(i) === '"') {
+      const end = line.indexOf('"', i + 1)
+      const stop = end === -1 ? line.length : end
+      value = line.slice(i + 1, stop)
+      i = stop + 1
+    } else {
+      const valueStart = i
+      while (i < line.length && !isSpace(line.charAt(i))) i++
+      value = line.slice(valueStart, i)
+    }
+    if (key !== '') attributes.set(key, value)
   }
   return attributes
 }
@@ -134,10 +157,12 @@ function parseText(source: string): BitmapFontInit {
   let common: Map<string, string> | undefined
 
   for (const raw of source.split(/\r?\n/)) {
-    const match = /^\s*(\w+)\s*(.*)$/.exec(raw)
-    if (!match) continue
-    const attributes = parseAttributes(match[2] as string)
-    switch (match[1]) {
+    const line = raw.trim()
+    const split = line.search(/\s/)
+    const tag = split === -1 ? line : line.slice(0, split)
+    if (tag === '') continue
+    const attributes = parseAttributes(split === -1 ? '' : line.slice(split + 1))
+    switch (tag) {
       case 'info':
         face = attributes.get('face')
         if (attributes.has('size')) size = Math.abs(numberOf(attributes.get('size'), 'size'))

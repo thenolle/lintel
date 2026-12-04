@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `@lintel/ai` with `StateMachine`, `findPath`, `smoothPath` and `lineOfSight`.
+- Fix slow regular expressions in the BMFont parser, and callback ordering in `Tween` and `Timers`.
 - Add `@lintel/text` with `BitmapFont`, `layoutText`, `drawText` and `loadFont`.
 - Add the `ship` script to open, check and squash-merge a pull request.
 - Add `@lintel/tween` with easing curves, `Tween`, `Tweens` and `Timers`.

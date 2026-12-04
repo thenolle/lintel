@@ -105,15 +105,16 @@ export class Timers {
       let guard = 0
       while (entry.active && entry.remaining <= 0) {
         entry.count++
-        entry.callback(entry.count)
         if (entry.interval === undefined) {
           entry.active = false
-        } else {
-          entry.remaining += entry.interval
-          if (++guard >= 10_000) {
-            entry.remaining = entry.interval
-            break
-          }
+          entry.callback(entry.count)
+          break
+        }
+        entry.remaining += entry.interval
+        entry.callback(entry.count)
+        if (++guard >= 10_000) {
+          entry.remaining = entry.interval
+          break
         }
       }
     }

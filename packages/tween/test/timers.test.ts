@@ -136,4 +136,32 @@ describe('Timers', () => {
     expect(() => timers.every(0, () => undefined)).toThrow(RangeError)
     expect(() => timers.every(Number.NaN, () => undefined)).toThrow(RangeError)
   })
+
+  test('a one-shot callback that throws does not run again', () => {
+    const timers = new Timers()
+    let calls = 0
+    timers.after(1, () => {
+      calls++
+      throw new Error('boom')
+    })
+    expect(() => timers.update(1)).toThrow('boom')
+    timers.update(1)
+    timers.update(1)
+    expect(calls).toBe(1)
+    expect(timers.count).toBe(0)
+  })
+
+  test('a repeating callback that throws does not repeat the same occurrence', () => {
+    const timers = new Timers()
+    let calls = 0
+    timers.every(1, () => {
+      calls++
+      if (calls === 1) throw new Error('boom')
+    })
+    expect(() => timers.update(1)).toThrow('boom')
+    timers.update(0.5)
+    expect(calls).toBe(1)
+    timers.update(0.5)
+    expect(calls).toBe(2)
+  })
 })

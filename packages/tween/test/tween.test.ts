@@ -149,6 +149,47 @@ describe('Tween', () => {
     expect(await result).toBe(true)
   })
 
+  test('killing from onUpdate on the final frame prevents completion', async () => {
+    const done: number[] = []
+    const tween: Tween<{ x: number }> = new Tween({ x: 0 }, { x: 10 }, {
+      duration: 1,
+      easing: 'linear',
+      onUpdate: () => tween.kill(),
+      onComplete: () => done.push(1)
+    })
+    tween.update(1)
+    expect(done).toEqual([])
+    expect(await tween.done).toBe(false)
+  })
+
+  test('completing from onUpdate completes exactly once', async () => {
+    for (const step of [0.5, 1]) {
+      const done: number[] = []
+      const tween: Tween<{ x: number }> = new Tween({ x: 0 }, { x: 10 }, {
+        duration: 1,
+        easing: 'linear',
+        onUpdate: () => tween.complete(),
+        onComplete: () => done.push(1)
+      })
+      tween.update(step)
+      expect(done).toEqual([1])
+      expect(tween.finished).toBe(true)
+      expect(await tween.done).toBe(true)
+    }
+  })
+
+  test('a throwing onComplete still settles done', async () => {
+    const tween = new Tween({ x: 0 }, { x: 10 }, {
+      duration: 1,
+      onComplete: () => {
+        throw new Error('boom')
+      }
+    })
+    expect(() => tween.update(1)).toThrow('boom')
+    expect(tween.finished).toBe(true)
+    expect(await tween.done).toBe(true)
+  })
+
   test('rejects invalid options', () => {
     expect(() => new Tween(make(), { x: 1 }, { duration: -1 })).toThrow(RangeError)
     expect(() => new Tween(make(), { x: 1 }, { duration: 1, delay: -1 })).toThrow(RangeError)
