@@ -15,12 +15,20 @@
       "version": "0.1.0",
       "dependencies": {
         "@lintel/core": "workspace:*",
+        "@lintel/input": "workspace:*",
         "@lintel/math": "workspace:*",
       },
     },
     "packages/core": {
       "name": "@lintel/core",
       "version": "0.1.0",
+    },
+    "packages/input": {
+      "name": "@lintel/input",
+      "version": "0.1.0",
+      "dependencies": {
+        "@lintel/math": "workspace:*",
+      },
     },
     "packages/math": {
       "name": "@lintel/math",
@@ -31,6 +39,8 @@
     "@lintel/core": ["@lintel/core@workspace:packages/core"],
 
     "@lintel/examples": ["@lintel/examples@workspace:examples"],
+
+    "@lintel/input": ["@lintel/input@workspace:packages/input"],
 
     "@lintel/math": ["@lintel/math@workspace:packages/math"],
 
