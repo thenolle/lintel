@@ -49,6 +49,11 @@ export class Keyboard {
     return [...this.#down]
   }
 
+  /** The codes of every key that went down since the last {@link Keyboard.endTick}. */
+  get pressedCodes(): string[] {
+    return [...this.#pressed]
+  }
+
   /**
    * Records a key going down. Repeats while the key is held are ignored.
    * Call it to feed keys from another source, such as on-screen buttons.

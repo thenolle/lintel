@@ -3,6 +3,7 @@ import type { GamepadSource } from './gamepad.ts'
 import { Keyboard } from './keyboard.ts'
 import { Mouse } from './mouse.ts'
 import { Touches } from './touch.ts'
+import { VirtualControls } from './virtual.ts'
 
 /** Options for {@link Input}. */
 export interface InputOptions {
@@ -72,6 +73,8 @@ export class Input {
   readonly mouse = new Mouse()
   /** Fingers on a touch screen. */
   readonly touches = new Touches()
+  /** On-screen and other software-driven controls. */
+  readonly virtual = new VirtualControls()
   /** Connected gamepads. */
   readonly gamepads: Gamepads
 
@@ -230,5 +233,6 @@ export class Input {
     this.mouse.endTick()
     this.touches.endTick()
     this.gamepads.endTick()
+    this.virtual.endTick()
   }
 }
