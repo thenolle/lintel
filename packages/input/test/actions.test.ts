@@ -114,9 +114,9 @@ describe('ActionMap', () => {
 
   test('half axes give analog values, and count as held past the threshold', () => {
     const { pad, actions, tick } = setup()
-    pad.axes = [-0.575, 0, 0, 0]
+    pad.axes = [-0.7, 0, 0, 0]
     tick()
-    expect(actions.value('left')).toBeCloseTo(0.5, 6)
+    expect(actions.value('left')).toBeCloseTo(0.6471, 3)
     expect(actions.isDown('left')).toBe(true)
     expect(actions.value('right')).toBe(0)
 

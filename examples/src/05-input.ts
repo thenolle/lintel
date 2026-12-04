@@ -54,7 +54,7 @@ input.keyboard.press('KeyD')
 input.keyboard.press('Space')
 input.poll()
 
-assert.deepEqual(readMovement(), new Vec2(1, 0))
+assert.equal(readMovement().equals({ x: 1, y: 0 }), true)
 assert.equal(input.keyboard.wasPressed('Space'), true) // the jump happens now
 input.endTick()
 
