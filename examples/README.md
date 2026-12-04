@@ -24,8 +24,8 @@ Run one at a time:
 | `bun run tilemap`  | [`09-tilemap.ts`](./src/09-tilemap.ts)                           | Tiled maps, objects, culled tile drawing, tile collision              |
 | `bun run saves`    | [`10-saves.ts`](./src/10-saves.ts)                               | Save slots, migrations, backups, autosave, settings                   |
 | `bun run dialogue` | [`11-dialogue.ts`](./src/11-dialogue.ts)                         | Dialogue scripts, choices, commands, typewriter text                  |
-| `bun run audio`     | [`12-audio.ts`](./src/12-audio.ts)                           | Positional sound math                                       |
-| `bun run audio-demo` | [`web/audio`](./web/audio/main.ts)                          | Buses, music crossfades, positional sound (open in browser) |
+| `bun run audio`    | [`12-audio.ts`](./src/12-audio.ts)                               | Positional sound math                                                 |
+| `bun run tween`    | [`13-tween.ts`](./src/13-tween.ts)                               | Tweens, easing curves, timers                                         |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 
@@ -73,3 +73,4 @@ Open the address Bun prints in a browser with WebGPU support.
 | ---------------------------------------- | ------------------------------------------------------------------------ |
 | [`web/triangle`](./web/triangle/main.ts) | Device setup, canvas sizing, uniforms, a render pipeline, the game loop  |
 | [`web/sprites`](./web/sprites/main.ts)   | Sprite batching, atlases, animation, pixel-snapped camera, input actions |
+| [`web/audio`](./web/audio/main.ts)       | Buses, music crossfades, positional sound (open in browser)              |
