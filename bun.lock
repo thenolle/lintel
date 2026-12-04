@@ -14,6 +14,7 @@
       "name": "@lintel/examples",
       "version": "0.1.0",
       "dependencies": {
+        "@lintel/ai": "workspace:*",
         "@lintel/audio": "workspace:*",
         "@lintel/core": "workspace:*",
         "@lintel/dialogue": "workspace:*",
@@ -26,6 +27,10 @@
         "@lintel/tilemap": "workspace:*",
         "@lintel/tween": "workspace:*",
       },
+    },
+    "packages/ai": {
+      "name": "@lintel/ai",
+      "version": "0.1.0",
     },
     "packages/audio": {
       "name": "@lintel/audio",
@@ -90,6 +95,8 @@
     },
   },
   "packages": {
+    "@lintel/ai": ["@lintel/ai@workspace:packages/ai"],
+
     "@lintel/audio": ["@lintel/audio@workspace:packages/audio"],
 
     "@lintel/core": ["@lintel/core@workspace:packages/core"],
