@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/input` with keyboard, mouse, touch and gamepad input.
 - Add `Quat` and `Color` to `@lintel/math`, plus `Mat4.setCompose` and `Vec3.applyQuat`.
 - Move usage examples into the runnable `examples` workspace and run them in CI.
 - Add an entity-component system to `@lintel/core`: `World`, `defineComponent` and `Schedule`.

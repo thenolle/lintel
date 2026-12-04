@@ -9,11 +9,13 @@
     "math": "bun src/02-math.ts",
     "loop": "bun src/03-game-loop.ts",
     "ecs": "bun src/04-entities-and-systems.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs",
+    "input": "bun src/05-input.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@lintel/core": "workspace:*",
+    "@lintel/input": "workspace:*",
     "@lintel/math": "workspace:*"
   }
 }

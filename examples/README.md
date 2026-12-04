@@ -17,6 +17,7 @@ Run one at a time:
 | `bun run math`   | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors |
 | `bun run loop`   | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                 |
 | `bun run ecs`    | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                    |
+| `bun run input`  | [`05-input.ts`](./src/05-input.ts)                               | Keyboard, mouse, touch and gamepad input, one-shot edges             |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 
