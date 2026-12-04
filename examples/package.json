@@ -11,11 +11,14 @@
     "ecs": "bun src/04-entities-and-systems.ts",
     "input": "bun src/05-input.ts",
     "actions": "bun src/06-actions.ts",
-    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions",
+    "uniforms": "bun src/07-uniforms.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs && bun run input && bun run actions && bun run uniforms",
+    "triangle": "bun ./web/triangle/index.html",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@lintel/core": "workspace:*",
+    "@lintel/gpu": "workspace:*",
     "@lintel/input": "workspace:*",
     "@lintel/math": "workspace:*"
   }

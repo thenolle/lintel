@@ -9,6 +9,7 @@
     "typecheck": "bun run --filter '@lintel/*' typecheck",
     "test": "bun test",
     "examples": "bun run --filter @lintel/examples start",
+		"triangle": "bun run --filter @lintel/examples triangle",
     "check": "bun run typecheck && bun test && bun run examples"
   },
   "devDependencies": {

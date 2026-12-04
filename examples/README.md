@@ -11,14 +11,15 @@ bun run examples
 
 Run one at a time:
 
-| Command           | File                                                             | Covers                                                               |
-| ----------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `bun run events`  | [`01-events.ts`](./src/01-events.ts)                             | Typed events, one-time listeners, unsubscribing                      |
-| `bun run math`    | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors |
-| `bun run loop`    | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                 |
-| `bun run ecs`     | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                    |
-| `bun run input`   | [`05-input.ts`](./src/05-input.ts)                               | Keyboard, mouse, touch and gamepad input, one-shot edges             |
-| `bun run actions` | [`06-actions.ts`](./src/06-actions.ts)                           | Named actions, rebinding, virtual controls, saving controls          |
+| Command            | File                                                             | Covers                                                                |
+| ------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `bun run events`   | [`01-events.ts`](./src/01-events.ts)                             | Typed events, one-time listeners, unsubscribing                       |
+| `bun run math`     | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors  |
+| `bun run loop`     | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                  |
+| `bun run ecs`      | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                     |
+| `bun run input`    | [`05-input.ts`](./src/05-input.ts)                               | Keyboard, mouse, touch and gamepad input, one-shot edges              |
+| `bun run actions`  | [`06-actions.ts`](./src/06-actions.ts)                           | Named actions, rebinding, virtual controls, saving controls           |
+| `bun run uniforms` | [`07-uniforms.ts`](./src/07-uniforms.ts)                         | Uniform buffer layout, generated WGSL structs, writing fields by name |
 
 Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
 
@@ -51,3 +52,17 @@ import { Mat4 } from '@lintel/math'
 const projection = new Mat4().setPerspective(Math.PI / 3, canvas.width / canvas.height, 0.1, 100)
 device.queue.writeBuffer(uniformBuffer, 0, projection.elements)
 ```
+
+## Browser demos
+
+Demos that need WebGPU run in a browser. From the repository root:
+
+```bash
+bun run triangle
+```
+
+Open the address Bun prints in a browser with WebGPU support.
+
+| Demo                                     | Covers                                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------- |
+| [`web/triangle`](./web/triangle/main.ts) | Device setup, canvas sizing, uniforms, a render pipeline, the game loop |

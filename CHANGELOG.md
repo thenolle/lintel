@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/gpu` with WebGPU setup, canvas sizing, uniform layouts and uniform buffers.
 - Add `ActionMap`, `VirtualControls` and `captureBinding` to `@lintel/input`.
 - Add `@lintel/input` with keyboard, mouse, touch and gamepad input.
 - Add `Quat` and `Color` to `@lintel/math`, plus `Mat4.setCompose` and `Vec3.applyQuat`.
