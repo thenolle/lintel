@@ -38,6 +38,8 @@ if (waitForChecks) {
   // CI takes a few seconds to appear after the pull request opens
   await Bun.sleep(15_000)
   await $`gh pr checks ${branch} --watch`
+  // a final look stops the merge if a late check, such as code scanning, failed or is still running
+  await $`gh pr checks ${branch}`
 }
 
 const flags = admin ? ['--admin'] : []

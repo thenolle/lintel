@@ -53,6 +53,20 @@ describe('BitmapFont.parse', () => {
     expect(BitmapFont.parse(FONT_TEXT.replaceAll('\n', '\r\n')).glyphCount).toBe(6)
   })
 
+  test('parses hostile input quickly', () => {
+    const inputs = ['0'.repeat(100_000), `info ${'0'.repeat(100_000)}`, `info face=${' '.repeat(100_000)}x`, `0${' '.repeat(100_000)}`]
+    for (const input of inputs) {
+      const start = performance.now()
+      expect(() => BitmapFont.parse(input)).toThrow(FontError)
+      expect(performance.now() - start).toBeLessThan(500)
+    }
+  })
+
+  test('reads quoted values with spaces and empty values', () => {
+    const parsed = BitmapFont.parse(FONT_TEXT.replace('face="Test Font"', 'face="A  B C" extra= other'))
+    expect(parsed.face).toBe('A  B C')
+  })
+
   test('rejects files that are not fonts', () => {
     expect(() => BitmapFont.parse('hello')).toThrow(FontError)
     expect(() => BitmapFont.parse('{"nope":1}')).toThrow('BMFont JSON')

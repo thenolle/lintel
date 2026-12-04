@@ -72,7 +72,7 @@ export class Tween<T extends object> {
   #delay: number
   #elapsed = 0
   #started = false
-  #finished = false
+  #state: 'running' | 'completing' | 'completed' | 'killed' = 'running'
 
   /**
    * @param target - The object to animate.
@@ -117,7 +117,7 @@ export class Tween<T extends object> {
 
   /** Whether the tween has completed or been killed. */
   get finished(): boolean {
-    return this.#finished
+    return this.#state !== 'running'
   }
 
   /**
@@ -127,7 +127,7 @@ export class Tween<T extends object> {
    * @returns `true` while the tween is still running.
    */
   update(dt: number): boolean {
-    if (this.#finished) return false
+    if (this.#state !== 'running') return false
     if (this.paused || !(dt > 0)) return true
 
     if (this.#delay > 0) {
@@ -141,16 +141,17 @@ export class Tween<T extends object> {
     this.#begin()
     this.#elapsed += dt
     this.#step()
-    return !this.#finished
+    return this.#state === 'running'
   }
 
   /**
-   * Jumps to the end values and completes the tween.
+  * Jumps to the end values and completes the tween. Does nothing if the
+  * tween is already finishing, so it is safe to call from `onUpdate`.
    *
    * @throws {RangeError} If the tween repeats forever.
    */
   complete(): void {
-    if (this.#finished) return
+    if (this.#state !== 'running') return
     if (this.#repeat === Number.POSITIVE_INFINITY) {
       throw new RangeError('A tween that repeats forever cannot be completed')
     }
@@ -160,10 +161,13 @@ export class Tween<T extends object> {
     this.#step()
   }
 
-  /** Stops the tween where it is, without calling `onComplete`. */
+  /**
+   * Stops the tween where it is, without calling `onComplete`. Killing a
+   * tween from its own `onUpdate` on the final frame also prevents completion.
+   */
   kill(): void {
-    if (this.#finished) return
-    this.#finished = true
+    if (this.#state === 'completed' || this.#state === 'killed') return
+    this.#state = 'killed'
     this.#resolve(false)
   }
 
@@ -193,11 +197,25 @@ export class Tween<T extends object> {
     for (const entry of this.#entries) {
       values[entry.key] = eased === 0 ? entry.from : eased === 1 ? entry.to : entry.from + (entry.to - entry.from) * eased
     }
-    this.#onUpdate?.(this.target, position)
 
-    if (this.#elapsed >= this.#total()) {
-      this.#finished = true
+    const reachedEnd = this.#elapsed >= this.#total()
+    if (reachedEnd) this.#state = 'completing'
+
+    try {
+      this.#onUpdate?.(this.target, position)
+    } catch (error) {
+      if (reachedEnd && this.#state === 'completing') {
+        this.#state = 'completed'
+        this.#resolve(true)
+      }
+      throw error
+    }
+
+    if (!reachedEnd || this.#state !== 'completing') return
+    this.#state = 'completed'
+    try {
       this.#onComplete?.()
+    } finally {
       this.#resolve(true)
     }
   }
