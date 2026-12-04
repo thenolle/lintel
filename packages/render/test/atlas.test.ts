@@ -51,7 +51,7 @@ describe('Atlas.fromGrid', () => {
   })
 
   test('supports margin and spacing', () => {
-    const atlas = Atlas.fromGrid(70, 38, 16, 16, { margin: 2, spacing: 2 })
+    const atlas = Atlas.fromGrid(74, 38, 16, 16, { margin: 2, spacing: 2 })
     expect(atlas.size).toBe(8)
     expect(atlas.get(0).x).toBe(2)
     expect(atlas.get(1).x).toBe(20)
