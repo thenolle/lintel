@@ -10,19 +10,20 @@ Lintel is written in TypeScript, runs in the browser on WebGPU, and is built and
 ## Install
 
 ```bash
-bun add @lintel/core @lintel/math @lintel/input @lintel/gpu
+bun add @lintel/core @lintel/math @lintel/input @lintel/gpu @lintel/render
 ```
 
 Lintel needs a bundler that understands TypeScript, such as Bun, Vite or esbuild. WebGPU is required at runtime; see [browser support](https://caniuse.com/webgpu).
 
 ## Packages
 
-| Package         | Purpose                                                                            |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `@lintel/core`  | Events, game loop, entity-component system and system scheduling                   |
-| `@lintel/math`  | Scalars, seeded random numbers, vectors, quaternions, matrices, rectangles, colors |
-| `@lintel/input` | Keyboard, mouse, touch and gamepad input                                           |
-| `@lintel/gpu`   | WebGPU device setup, canvas sizing and uniform buffers                             |
+| Package          | Purpose                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| `@lintel/core`   | Events, game loop, entity-component system and system scheduling                   |
+| `@lintel/math`   | Scalars, seeded random numbers, vectors, quaternions, matrices, rectangles, colors |
+| `@lintel/input`  | Keyboard, mouse, touch and gamepad input                                           |
+| `@lintel/gpu`    | WebGPU device setup, canvas sizing and uniform buffers                             |
+| `@lintel/render` | Cameras, textures, atlases and sprite animation                                    |
 
 ## Examples
 

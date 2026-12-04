@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `@lintel/render` with `Camera2D`, `Texture`, `Atlas` and `Animator`.
 - Add `@lintel/gpu` with WebGPU setup, canvas sizing, uniform layouts and uniform buffers.
 - Add `ActionMap`, `VirtualControls` and `captureBinding` to `@lintel/input`.
 - Add `@lintel/input` with keyboard, mouse, touch and gamepad input.
