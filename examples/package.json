@@ -1,0 +1,19 @@
+{
+  "name": "@lintel/examples",
+  "private": true,
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "events": "bun src/01-events.ts",
+    "math": "bun src/02-math.ts",
+    "loop": "bun src/03-game-loop.ts",
+    "ecs": "bun src/04-entities-and-systems.ts",
+    "start": "bun run events && bun run math && bun run loop && bun run ecs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lintel/core": "workspace:*",
+    "@lintel/math": "workspace:*"
+  }
+}

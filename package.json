@@ -4,15 +4,16 @@
   "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": ["packages/*", "examples"],
   "scripts": {
     "typecheck": "bun run --filter '@lintel/*' typecheck",
     "test": "bun test",
-    "check": "bun run typecheck && bun test"
+    "examples": "bun run --filter @lintel/examples start",
+    "check": "bun run typecheck && bun test && bun run examples"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "@webgpu/types": "^0.1.74",
+    "@types/bun": "^1.4.4",
+    "@webgpu/types": "^0.1.0",
     "typescript": "^7.0.2"
   }
 }

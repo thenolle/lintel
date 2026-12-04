@@ -1,0 +1,51 @@
+# Examples
+
+Runnable programs that show how the Lintel packages fit together. Each file begins with a comment that explains the concepts it covers, and checks its own results with assertions.
+
+From the repository root:
+
+```bash
+bun install
+bun run examples
+```
+
+Run one at a time:
+
+| Command          | File                                                             | Covers                                                               |
+| ---------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `bun run events` | [`01-events.ts`](./src/01-events.ts)                             | Typed events, one-time listeners, unsubscribing                      |
+| `bun run math`   | [`02-math.ts`](./src/02-math.ts)                                 | Scalars, seeded random numbers, vectors, rotations, matrices, colors |
+| `bun run loop`   | [`03-game-loop.ts`](./src/03-game-loop.ts)                       | Fixed timestep, interpolation, pausing, time scaling                 |
+| `bun run ecs`    | [`04-entities-and-systems.ts`](./src/04-entities-and-systems.ts) | Entities, components, queries, systems, schedules                    |
+
+Run these with `bun run --filter @lintel/examples <command>` if your shell does not resolve the short form.
+
+## Running the loop in a browser
+
+The examples feed time into the loop by hand so they run anywhere. In a page, start the loop and it drives itself with `requestAnimationFrame`:
+
+```ts
+import { GameLoop } from '@lintel/core'
+
+const loop = new GameLoop({
+  update(step) {
+    // advance the simulation by `step` seconds
+  },
+  render(alpha) {
+    // draw, blending the previous and current state by `alpha`
+  }
+})
+
+loop.start()
+```
+
+## Sending a matrix to the GPU
+
+`Mat4` stores its values as a column-major `Float32Array` that matches WGSL's `mat4x4<f32>`:
+
+```ts
+import { Mat4 } from '@lintel/math'
+
+const projection = new Mat4().setPerspective(Math.PI / 3, canvas.width / canvas.height, 0.1, 100)
+device.queue.writeBuffer(uniformBuffer, 0, projection.elements)
+```

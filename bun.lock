@@ -5,9 +5,17 @@
     "": {
       "name": "lintel-workspace",
       "devDependencies": {
-        "@types/bun": "^1.4.5",
-        "@webgpu/types": "^0.1.74",
+        "@types/bun": "^1.4.4",
+        "@webgpu/types": "^0.1.0",
         "typescript": "^7.0.2",
+      },
+    },
+    "examples": {
+      "name": "@lintel/examples",
+      "version": "0.1.0",
+      "dependencies": {
+        "@lintel/core": "workspace:*",
+        "@lintel/math": "workspace:*",
       },
     },
     "packages/core": {
@@ -21,6 +29,8 @@
   },
   "packages": {
     "@lintel/core": ["@lintel/core@workspace:packages/core"],
+
+    "@lintel/examples": ["@lintel/examples@workspace:examples"],
 
     "@lintel/math": ["@lintel/math@workspace:packages/math"],
 

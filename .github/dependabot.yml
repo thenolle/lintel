@@ -4,6 +4,7 @@ updates:
     directories:
       - /
       - /packages/*
+      - /examples
     schedule:
       interval: weekly
     labels:
