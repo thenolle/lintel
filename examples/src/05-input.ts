@@ -54,7 +54,7 @@ input.keyboard.press('KeyD')
 input.keyboard.press('Space')
 input.poll()
 
-assert.deepEqual(readMovement().equals({ x: 1, y: 0 }), true)
+assert.deepEqual(readMovement(), new Vec2(1, 0))
 assert.equal(input.keyboard.wasPressed('Space'), true) // the jump happens now
 input.endTick()
 
@@ -65,11 +65,14 @@ assert.equal(input.keyboard.wasPressed('Space'), false)
 input.endTick()
 
 // --- Tick 3: keyboard and a tilted stick work together -----------------------
+// D is still held and the stick is pushed up. The two add up to a vector longer
+// than 1, and `clampLength` brings it back so diagonals are not faster.
 input.keyboard.release('Space')
-pad.axes = [0, -0.8, 0, 0] // stick pushed up
+pad.axes = [0, -0.8, 0, 0]
 input.poll()
 const move = readMovement()
-assert.ok(move.x === 1 && move.y < 0 && move.length() <= 1 + 1e-9)
+assert.ok(move.x > 0 && move.y < 0)
+assert.ok(Math.abs(move.length() - 1) < 1e-9)
 input.endTick()
 
 // --- Gamepad buttons ---------------------------------------------------------
