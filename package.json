@@ -16,8 +16,8 @@
     "ship": "bun scripts/ship.ts"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.5.0",
     "@webgpu/types": "^0.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
